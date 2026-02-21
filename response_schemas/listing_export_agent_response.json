@@ -1,0 +1,92 @@
+{
+  "agent_name": "Listing Export Agent",
+  "agent_id": "6999ee7fd8b0b100ee81f6fa",
+  "description": "Takes approved content (descriptions, sizes, prices, image paths) and generates platform-specific Excel templates formatted for TikTok Shop, Shopee, and Lazada bulk upload, including all required fields and image path references.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "tiktok_data": {
+        "columns": [
+          "string"
+        ],
+        "rows": [
+          [
+            "string"
+          ]
+        ]
+      },
+      "shopee_data": {
+        "columns": [
+          "string"
+        ],
+        "rows": [
+          [
+            "string"
+          ]
+        ]
+      },
+      "lazada_data": {
+        "columns": [
+          "string"
+        ],
+        "rows": [
+          [
+            "string"
+          ]
+        ]
+      },
+      "export_summary": "string",
+      "platforms_ready": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "result": {
+      "tiktok_data": {
+        "columns": [
+          "sample string"
+        ],
+        "rows": [
+          [
+            "sample string"
+          ]
+        ]
+      },
+      "shopee_data": {
+        "columns": [
+          "sample string"
+        ],
+        "rows": [
+          [
+            "sample string"
+          ]
+        ]
+      },
+      "lazada_data": {
+        "columns": [
+          "sample string"
+        ],
+        "rows": [
+          [
+            "sample string"
+          ]
+        ]
+      },
+      "export_summary": "Summary of what was exported",
+      "platforms_ready": [
+        "sample string"
+      ]
+    }
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

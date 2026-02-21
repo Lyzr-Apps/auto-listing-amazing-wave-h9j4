@@ -1,0 +1,74 @@
+{
+  "agent_name": "Content Generation Coordinator",
+  "agent_id": "6999ee6ccc3835ec2882f1d8",
+  "description": "Coordinates the description expansion and platform adaptation workflow. Routes user description to sub-agents and aggregates final sales copy optimized for each platform.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "base_description": "string",
+      "tiktok": {
+        "title": "string",
+        "description": "string",
+        "keywords": [
+          "string"
+        ]
+      },
+      "shopee": {
+        "title": "string",
+        "description": "string",
+        "keywords": [
+          "string"
+        ]
+      },
+      "lazada": {
+        "title": "string",
+        "description": "string",
+        "keywords": [
+          "string"
+        ]
+      },
+      "product_highlights": [
+        "string"
+      ],
+      "seo_keywords": [
+        "string"
+      ],
+      "word_count": "number"
+    }
+  },
+  "example_response": {
+    "result": {
+      "base_description": "The expanded 500+ word Thai sales copy",
+      "tiktok": {
+        "title": "sample string",
+        "description": "sample string",
+        "keywords": [
+          "sample string"
+        ]
+      },
+      "shopee": {
+        "title": "sample string",
+        "description": "sample string",
+        "keywords": [
+          "sample string"
+        ]
+      },
+      "lazada": {
+        "title": "sample string",
+        "description": "sample string",
+        "keywords": [
+          "sample string"
+        ]
+      },
+      "product_highlights": [
+        "sample string"
+      ],
+      "seo_keywords": [
+        "sample string"
+      ],
+      "word_count": 0
+    }
+  }
+}

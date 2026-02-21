@@ -1,0 +1,58 @@
+{
+  "agents": {
+    "description_expander_agent": {
+      "agent_id": "6999ee44cd190bcddb64263f",
+      "name": "Description Expander Agent",
+      "type": "sub-agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "file_output": false,
+      "response_schema_file": "response_schemas/description_expander_agent_response.json"
+    },
+    "platform_adapter_agent": {
+      "agent_id": "6999ee57766eae71f9d248e6",
+      "name": "Platform Adapter Agent",
+      "type": "sub-agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.5,
+      "top_p": 0.9,
+      "file_output": false,
+      "response_schema_file": "response_schemas/platform_adapter_agent_response.json"
+    },
+    "content_generation_coordinator": {
+      "agent_id": "6999ee6ccc3835ec2882f1d8",
+      "name": "Content Generation Coordinator",
+      "type": "manager",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 1,
+      "file_output": false,
+      "managed_agents": [
+        "6999ee44cd190bcddb64263f",
+        "6999ee57766eae71f9d248e6"
+      ],
+      "response_schema_file": "response_schemas/content_generation_coordinator_response.json"
+    },
+    "listing_export_agent": {
+      "agent_id": "6999ee7fd8b0b100ee81f6fa",
+      "name": "Listing Export Agent",
+      "type": "independent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "file_output": true,
+      "response_schema_file": "response_schemas/listing_export_agent_response.json"
+    }
+  },
+  "agent_ids": [
+    "6999ee44cd190bcddb64263f",
+    "6999ee57766eae71f9d248e6",
+    "6999ee6ccc3835ec2882f1d8",
+    "6999ee7fd8b0b100ee81f6fa"
+  ]
+}

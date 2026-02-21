@@ -1,0 +1,64 @@
+{
+  "workflow": {
+    "name": "E-Commerce Product Listing Automation Platform",
+    "description": "Automates product listing creation for TikTok Shop, Shopee, and Lazada with Thai sales copy generation, platform adaptation, and Excel export",
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Product Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "coordinator_agent",
+        "type": "Agent",
+        "label": "Content Generation Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "6999ee6ccc3835ec2882f1d8",
+        "agent_type": "manager",
+        "managed_agents": [
+          "6999ee44cd190bcddb64263f",
+          "6999ee57766eae71f9d248e6"
+        ]
+      },
+      {
+        "id": "description_agent",
+        "type": "Agent",
+        "label": "Description Expander Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6999ee44cd190bcddb64263f",
+        "agent_type": "sub-agent"
+      },
+      {
+        "id": "platform_agent",
+        "type": "Agent",
+        "label": "Platform Adapter Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6999ee57766eae71f9d248e6",
+        "agent_type": "sub-agent"
+      },
+      {
+        "id": "export_agent",
+        "type": "Agent",
+        "label": "Listing Export Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6999ee7fd8b0b100ee81f6fa",
+        "agent_type": "independent",
+        "file_output": true
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {"source": "input_node", "target": "coordinator_agent"},
+      {"source": "coordinator_agent", "target": "description_agent"},
+      {"source": "coordinator_agent", "target": "platform_agent"},
+      {"source": "coordinator_agent", "target": "export_agent"},
+      {"source": "export_agent", "target": "output_node"}
+    ]
+  }
+}
